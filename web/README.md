@@ -1,22 +1,22 @@
-# BONG-prod — multi-page digital portfolio
+# BONG-prod — Independent Digital Studio
 
-The site is a React + Vite multi-page application published at the repository root through GitHub Pages.
+React + Vite multi-page portfolio for BONG-prod.
 
-## Routes
+## Pages
 
-- `/` — home / digital business card.
-- `/projects/` — portfolio overview.
-- `/projects/icysell/` — Icysell Windows case.
-- `/projects/bong-runner/` — BONG Runner case.
-- `/projects/bong-prod/` — BONG-prod website case.
-- `/studio/` — studio profile and principles.
-- `/services/` — desktop, web and automation directions.
-- `/stack/` — technologies.
-- `/process/` — workflow.
-- `/contact/` — contact page.
-- `/game/` — playable BONG Runner, using the shared BONG-prod navigation and theme.
+- `/` — digital business card and introduction.
+- `/projects/` — editorial portfolio / project showcase.
+- `/projects/icysell/` — Icysell Windows case study.
+- `/projects/bong-runner/` — BONG Runner case study.
+- `/projects/bong-prod/` — BONG-prod website case study.
+- `/studio/` — studio principles and approach.
+- `/services/` — desktop software, web experiences and automation.
+- `/stack/` — technologies and tools.
+- `/process/` — how projects move from idea to delivery.
+- `/contact/` — contact and project discussion.
+- `/game/` — playable BONG Runner, visually integrated with the main site.
 
-Every React route has its own HTML entry point. This keeps direct links, refreshes, page titles and search metadata working on GitHub Pages without relying on hash navigation or a client-side 404 redirect.
+Every route has its own HTML entry point. Direct navigation, refreshes, titles and page metadata work on GitHub Pages without hash-only navigation.
 
 ## Local development
 
@@ -32,12 +32,16 @@ npm run dev
 npm run build
 ```
 
-Vite writes all static pages to `web/dist`. The Pages workflow copies that output to the site root and copies the existing interactive game into `/game/`.
+Vite writes static pages to `web/dist`. GitHub Actions combines that output with the BONG Runner game and publishes the result to GitHub Pages.
 
 ## Design system
 
-See [DESIGN.md](./DESIGN.md) for visual tokens, typography, responsive behavior, navigation and React Bits usage.
+See [DESIGN.md](./DESIGN.md) for the full art direction, design tokens, component map, layout rules, and responsive behavior.
 
 ## React Bits
 
-The site uses source components in `src/components/reactbits/`: Aurora, BlurText, GradientText, TiltedCard, SpotlightCard, Magnet, GlareHover, LogoLoop and CountUp. The React Bits source license is retained in that directory.
+The site uses React Bits source components from `src/components/reactbits/`: Aurora, BlurText, GradientText, SpotlightCard, Magnet, GlareHover, LogoLoop and CountUp. The library is used selectively; content and navigation remain readable without motion. The original React Bits source license is retained in the component directory.
+
+## Portfolio integrity
+
+The showcase presents three concrete projects: Icysell Windows, BONG Runner and the BONG-prod website. Broader capabilities remain on the services page until there are additional public case studies to document.
