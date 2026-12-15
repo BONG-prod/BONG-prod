@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const KEY = "icysell-theme-v1";
+  const KEY = "bong-prod-theme";
   const button = document.getElementById("themeToggle");
   function apply(mode, save = false) {
     const value = mode === "light" ? "light" : "dark";

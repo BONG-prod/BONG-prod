@@ -1,4 +1,4 @@
-name: Deploy BONG-prod React Studio + BONG Runner to GitHub Pages
+name: Deploy BONG-prod Multi-page Site + BONG Runner to GitHub Pages
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: npm install --prefix web
 
-      - name: Build React website
+      - name: Build React multi-page website
         run: npm run build --prefix web
 
       - name: Assemble website and standalone game
@@ -48,6 +48,18 @@ jobs:
           cp site/design-system.css _site/design-system.css
           cp game/index.html game/game.js game/style.css game/site-nav.css game/brand.css game/theme.js game/favicon.svg game/cover.svg _site/game/
           touch _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/projects/index.html
+          test -f _site/projects/icysell/index.html
+          test -f _site/projects/bong-runner/index.html
+          test -f _site/projects/bong-prod/index.html
+          test -f _site/studio/index.html
+          test -f _site/services/index.html
+          test -f _site/stack/index.html
+          test -f _site/process/index.html
+          test -f _site/contact/index.html
+          test -f _site/game/index.html
+          test -f _site/game/game.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
