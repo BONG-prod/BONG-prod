@@ -1,6 +1,22 @@
-# BONG-prod — Independent Digital Studio
+# BONG-prod — multi-page digital portfolio
 
-React + Vite website for the BONG-prod portfolio.
+The site is a React + Vite multi-page application published at the repository root through GitHub Pages.
+
+## Routes
+
+- `/` — home / digital business card.
+- `/projects/` — portfolio overview.
+- `/projects/icysell/` — Icysell Windows case.
+- `/projects/bong-runner/` — BONG Runner case.
+- `/projects/bong-prod/` — BONG-prod website case.
+- `/studio/` — studio profile and principles.
+- `/services/` — desktop, web and automation directions.
+- `/stack/` — technologies.
+- `/process/` — workflow.
+- `/contact/` — contact page.
+- `/game/` — playable BONG Runner, using the shared BONG-prod navigation and theme.
+
+Every React route has its own HTML entry point. This keeps direct links, refreshes, page titles and search metadata working on GitHub Pages without relying on hash navigation or a client-side 404 redirect.
 
 ## Local development
 
@@ -16,24 +32,12 @@ npm run dev
 npm run build
 ```
 
-Vite builds into `web/dist`. GitHub Actions publishes the React site at the repository root and keeps the standalone BONG Runner at `/BONG-prod/game/`.
+Vite writes all static pages to `web/dist`. The Pages workflow copies that output to the site root and copies the existing interactive game into `/game/`.
 
 ## Design system
 
-See [DESIGN.md](./DESIGN.md) for the visual direction, layout, design tokens, responsive behavior and motion rules.
+See [DESIGN.md](./DESIGN.md) for visual tokens, typography, responsive behavior, navigation and React Bits usage.
 
 ## React Bits
 
-The site uses React Bits source components in `src/components/reactbits/`:
-
-- Aurora — the atmospheric hero background.
-- BlurText — entrance animation for the studio eyebrow.
-- GradientText — restrained violet accents.
-- TiltedCard — interactive hero artwork.
-- SpotlightCard — project and studio cards.
-- Magnet — primary buttons.
-- GlareHover — process cards and contact CTA.
-- LogoLoop — technology ticker.
-- CountUp — verified project/game statistics.
-
-React Bits source license is retained in `src/components/reactbits/REACT-BITS-LICENSE.md`. The project adds the `motion` package for BlurText and CountUp.
+The site uses source components in `src/components/reactbits/`: Aurora, BlurText, GradientText, TiltedCard, SpotlightCard, Magnet, GlareHover, LogoLoop and CountUp. The React Bits source license is retained in that directory.
