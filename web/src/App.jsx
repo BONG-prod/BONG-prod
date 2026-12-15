@@ -53,7 +53,7 @@ function Hero(){
     <div className="orbit orbit-outer"/><div className="orbit orbit-inner"/><i className="orbit-node node-one"/><i className="orbit-node node-two"/>
     <div className="hero-window">
      <div className="window-top"><span className="window-dots"><i/><i/><i/></span><span>BONG / STUDIO</span><span className="window-live"><i/> ACTIVE</span></div>
-     <div className="window-body"><div className="window-kicker">CURRENT FOCUS</div><div className="window-title">Build<br/><em>something</em><br/>useful.</div><div className="window-rule"/><div className="window-meta"><span>CREATIVE CODE</span><span>EST. 2024</span></div><div className="window-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div></div>
+     <div className="window-body"><div className="window-kicker">CURRENT FOCUS</div><div className="window-title">Build<br/><em>something</em><br/>useful.</div><div className="window-rule"/><div className="window-meta"><span>CREATIVE CODE</span><span>INDEPENDENT</span></div><div className="window-bars">{Array.from({length:12},(_,i)=><i key={i}/>)}</div></div>
     </div>
     <div className="floating-chip chip-top"><b>✳</b><span><strong>Thoughtful UI</strong><small>DETAIL MATTERS</small></span></div>
     <div className="floating-chip chip-bottom"><b className="chip-blue">⌘</b><span><strong>Built to work</strong><small>NOT JUST TO LOOK GOOD</small></span></div>
@@ -80,7 +80,7 @@ function ProjectCard({project}){
 
 function Projects(){
  return <section className="projects-section section-shell section-pad" id="projects">
-  <Reveal className="section-heading-row"><div><div className="section-kicker">SELECTED WORK / 2024—2026</div><h2>Проекты<span className="heading-dot">.</span></h2><p className="section-lead">Разные задачи, один подход — делать полезные вещи и доводить детали до ума.</p></div>
+  <Reveal className="section-heading-row"><div><div className="section-kicker">SELECTED WORK</div><h2>Проекты<span className="heading-dot">.</span></h2><p className="section-lead">Разные задачи, один подход — делать полезные вещи и доводить детали до ума.</p></div>
    <a className="text-link" href="https://github.com/BONG-prod?tab=repositories" target="_blank" rel="noreferrer">Все репозитории <Arrow diagonal/></a>
   </Reveal>
   <div className="projects-grid">{projects.map(p=><Reveal key={p.n}><ProjectCard project={p}/></Reveal>)}</div>
