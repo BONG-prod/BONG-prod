@@ -7,7 +7,6 @@ import GlareHover from './components/reactbits/GlareHover.jsx';
 import LogoLoop from './components/reactbits/LogoLoop.jsx';
 import Magnet from './components/reactbits/Magnet.jsx';
 import SpotlightCard from './components/reactbits/SpotlightCard.jsx';
-import TiltedCard from './components/reactbits/TiltedCard.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 const THEME_KEY = 'bong-prod-theme';
@@ -18,68 +17,149 @@ const projects = [
   {
     id: 'icysell',
     number: '01',
-    category: 'WINDOWS / DESKTOP',
+    category: 'DESKTOP APPLICATION',
     title: 'Icysell Windows',
-    description: 'Windows-приложение с набором инструментов для обслуживания, диагностики и настройки системы.',
-    image: asset('brand/logo.webp'),
-    visual: 'visual-logo',
+    description: 'Системные инструменты Windows в одной рабочей среде: обслуживание, диагностика и управление настройками.',
     tags: ['Python', 'PySide6', 'Windows'],
     path: 'projects/icysell/',
-    status: 'DESKTOP PROJECT',
-    linkLabel: 'Открыть кейс'
+    label: 'DESKTOP / SYSTEM',
+    action: 'Смотреть проект'
   },
   {
     id: 'runner',
     number: '02',
-    category: 'GAME / INTERACTIVE',
+    category: 'INTERACTIVE / GAME',
     title: 'BONG Runner',
-    description: 'Браузерная аркада с десятью мирами, автопилотом и ручным управлением — запускается прямо на сайте.',
-    image: route('game/cover.svg'),
-    visual: 'visual-runner',
+    description: 'Браузерная аркада с десятью мирами, автопилотом и ручным управлением. Можно запустить прямо на сайте.',
     tags: ['JavaScript', 'Canvas', 'Game'],
     path: 'projects/bong-runner/',
-    status: 'PLAYABLE PROJECT',
-    linkLabel: 'Открыть кейс'
+    label: 'PLAYABLE / WEB',
+    action: 'Смотреть проект'
   },
   {
     id: 'website',
     number: '03',
     category: 'WEB / DIGITAL IDENTITY',
     title: 'BONG-prod Website',
-    description: 'Многостраничный сайт-портфолио: визуальная система, отдельные страницы, адаптивность и интерактивные детали.',
-    image: asset('brand/logo.webp'),
-    visual: 'visual-website',
+    description: 'Многостраничная цифровая визитка с портфолио, отдельными кейсами и собственной дизайн-системой.',
     tags: ['React', 'Vite', 'React Bits'],
     path: 'projects/bong-prod/',
-    status: 'LIVE WEBSITE',
-    linkLabel: 'Открыть кейс'
+    label: 'WEB / DESIGN',
+    action: 'Смотреть проект'
   }
 ];
 
-const capabilities = [
+const cases = {
+  icysell: {
+    ...projects[0],
+    eyebrow: '01 / DESKTOP SOFTWARE',
+    lead: 'Инструментарий для Windows, который собирает системные действия и диагностику в одном понятном интерфейсе.',
+    role: 'Концепция, интерфейс и разработка',
+    stack: 'Python · PySide6 · Windows · PowerShell',
+    overview: 'Icysell Windows задуман как единая рабочая оболочка для полезных системных инструментов. Вместо разрозненных команд, настроек и небольших утилит пользователь получает структурированные разделы и понятную последовательность действий.',
+    challenge: 'Системные задачи часто разбросаны между разными окнами Windows, консолью и сторонними программами. Важно было собрать эти сценарии в одном месте и не потерять контроль над тем, что именно запускается и к чему приводит действие.',
+    approach: 'Проект развивается как модульное desktop-приложение. Разделы организуются вокруг пользовательских задач: компоненты, программы, система, журнал и настройки. Отдельный приоритет — ясные состояния, понятная обратная связь и возможность расширять приложение без хаоса в интерфейсе.',
+    points: [
+      'Единая оболочка на PySide6 для системных инструментов.',
+      'Разделы сгруппированы по задачам, а не по внутреннему устройству Windows.',
+      'В фокусе — диагностика, исправления, компоненты и работа с драйверами.',
+      'Журнал и обратная связь помогают отслеживать выполняемые операции.'
+    ],
+    note: 'Проект развивается. Актуальное состояние реализации и код доступны в репозитории.',
+    external: 'https://github.com/BONG-prod/Icysell-Windows',
+    externalLabel: 'Открыть репозиторий',
+    preview: 'icysell'
+  },
+  runner: {
+    ...projects[1],
+    eyebrow: '02 / INTERACTIVE PROJECT',
+    lead: 'Небольшая браузерная аркада с десятью мирами, автоматическим прохождением и ручным управлением.',
+    role: 'Игровая логика, Canvas-графика и веб-интеграция',
+    stack: 'JavaScript · HTML Canvas · CSS',
+    overview: 'BONG Runner — самостоятельная игра внутри сайта BONG-prod. Можно наблюдать за автопилотом или управлять персонажем самостоятельно, выбирать миры и стремиться улучшить личный рекорд.',
+    challenge: 'Игра должна запускаться без установки, работать в обычном браузере и оставаться удобной как с клавиатуры, так и на сенсорном экране. При этом ей нужно было дать собственный характер и узнаваемую визуальную подачу.',
+    approach: 'Игровая сцена отрисовывается на Canvas. Игроку доступны десять миров, выбор уровня, счёт, жизни и прогресс. Автопилот анализирует препятствия и выбирает прыжок или уклонение, а ручное управление доступно с клавиатуры и экранных кнопок.',
+    points: [
+      'Десять игровых миров с разной атмосферой и препятствиями.',
+      'Автопилот и ручное управление в одном режиме.',
+      'Клавиатурное и сенсорное управление: прыжок, уклонение и пауза.',
+      'Счёт, сбор предметов, жизни и локально сохраняемый рекорд.'
+    ],
+    note: 'BONG Runner можно запустить прямо в браузере, без установки.',
+    play: true,
+    preview: 'runner'
+  },
+  website: {
+    ...projects[2],
+    eyebrow: '03 / DIGITAL EXPERIENCE',
+    lead: 'Сайт BONG-prod — цифровая визитка, полноценное портфолио и единая точка входа в проекты.',
+    role: 'Информационная архитектура, дизайн-система и frontend',
+    stack: 'React · Vite · CSS · React Bits',
+    overview: 'Сайт должен не просто выглядеть как промо-страница, а помогать разобраться в проектах и направлениях: кто стоит за BONG-prod, что уже создано и как перейти к каждому продукту.',
+    challenge: 'Одностраничный формат с якорями не давал проектам достаточно пространства. Портфолио терялось среди секций, а игра выглядела отдельным сайтом с другим брендингом. Нужно было объединить всё в систему и дать разделам собственные адреса.',
+    approach: 'Сайт организован как набор отдельных страниц с общей навигацией, цветовой системой и темой. Главная работает как визитка, портфолио раскрывает проекты, а каждый кейс получает отдельную историю с задачей, подходом и технологическим стеком.',
+    points: [
+      'Главная сфокусирована на позиционировании BONG-prod и первом знакомстве.',
+      'Отдельные маршруты для портфолио, студии, направлений, технологий и контактов.',
+      'У каждого проекта есть собственная страница с описанием и ссылками.',
+      'BONG Runner включён в общую навигацию и визуальную систему.'
+    ],
+    note: 'Этот кейс описывает текущую архитектуру и дизайн самого сайта.',
+    preview: 'website'
+  }
+};
+
+const services = [
   {
     number: '01',
-    title: 'Desktop development',
+    title: 'Desktop software',
     subtitle: 'Приложения для Windows',
-    description: 'Небольшие и крупные desktop-инструменты: системные утилиты, интерфейсы для повседневных задач и автоматизация внутри Windows.',
+    description: 'Настольные программы и системные утилиты, которые превращают сложные операции в понятные пользовательские сценарии.',
     stack: 'PYTHON / PYSIDE6 / POWERSHELL',
-    items: ['Архитектура настольного приложения', 'Интерфейсы и системные настройки', 'Диагностика и вспомогательные утилиты']
+    bullets: ['Архитектура Windows-приложений', 'Интерфейсы и системные инструменты', 'Диагностика и автоматизация']
   },
   {
     number: '02',
     title: 'Web experiences',
     subtitle: 'Сайты и интерфейсы',
-    description: 'Многостраничные сайты, промо-страницы и панели управления — с понятной навигацией, адаптивной компоновкой и аккуратной типографикой.',
+    description: 'Многостраничные сайты, промо-страницы и интерфейсы, в которых навигация, визуальный язык и поведение работают как единое целое.',
     stack: 'REACT / JAVASCRIPT / CSS',
-    items: ['Структура страниц и навигация', 'Адаптивные интерфейсы', 'Анимация и интерактивные компоненты']
+    bullets: ['Структура и архитектура страниц', 'Адаптивные интерфейсы', 'Анимация и интерактивные блоки']
   },
   {
     number: '03',
     title: 'Automation',
     subtitle: 'Скрипты и интеграции',
-    description: 'Утилиты и связки между сервисами, которые помогают убрать повторяющиеся действия и сделать рабочие процессы удобнее.',
+    description: 'Инструменты и связки между сервисами, которые сокращают рутину и помогают выполнять повторяющиеся действия надёжнее.',
     stack: 'PYTHON / APIS / GITHUB ACTIONS',
-    items: ['Скрипты и вспомогательные инструменты', 'Интеграции через API', 'Автоматизация сборки и публикации']
+    bullets: ['Скрипты и утилиты', 'Интеграции через API', 'Автоматизация рабочих процессов']
+  }
+];
+
+const processSteps = [
+  {
+    number: '01',
+    title: 'Разобраться',
+    description: 'Сначала выясняем, какую задачу решает продукт, для кого он создаётся и что будет считаться хорошим результатом.',
+    deliverable: 'Результат: ясная постановка задачи'
+  },
+  {
+    number: '02',
+    title: 'Спроектировать',
+    description: 'Собираем структуру, пользовательские сценарии, визуальный язык и технический подход до начала основной реализации.',
+    deliverable: 'Результат: понятная схема решения'
+  },
+  {
+    number: '03',
+    title: 'Собрать',
+    description: 'Реализуем интерфейс и функциональность, связываем части продукта и регулярно проверяем основные сценарии.',
+    deliverable: 'Результат: работающая версия'
+  },
+  {
+    number: '04',
+    title: 'Отполировать',
+    description: 'Проверяем адаптивность, состояния, ошибки и мелочи, влияющие на повседневное использование.',
+    deliverable: 'Результат: готовый к использованию продукт'
   }
 ];
 
@@ -99,90 +179,14 @@ const technologies = [
   node: <span className="tech-glyph" style={{ '--tech-color': item.color }}>{item.code}</span>
 }));
 
-const processSteps = [
-  {
-    number: '01',
-    title: 'Понять задачу',
-    description: 'Сначала разбираюсь, для кого создаётся продукт, что он должен упростить и какие ограничения важно учесть.',
-    details: ['Цель и ожидаемый результат', 'Пользовательские сценарии', 'Технические ограничения']
-  },
-  {
-    number: '02',
-    title: 'Продумать решение',
-    description: 'Определяю структуру, навигацию и общий визуальный язык до того, как детали начнут мешать общей логике.',
-    details: ['Карта страниц и разделов', 'Прототип ключевых экранов', 'Выбор технологий']
-  },
-  {
-    number: '03',
-    title: 'Разработать',
-    description: 'Собираю интерфейс и функциональность в единый продукт, проверяя не только внешний вид, но и реальные сценарии.',
-    details: ['Компоненты и логика', 'Связь интерфейса с данными', 'Промежуточная проверка']
-  },
-  {
-    number: '04',
-    title: 'Довести до результата',
-    description: 'Проверяю адаптивность, состояния, ошибки и мелочи, которые влияют на ежедневное использование.',
-    details: ['Тестирование сценариев', 'Исправление недочётов', 'Сборка и публикация']
-  }
+const navItems = [
+  { label: 'Портфолио', path: 'projects/', match: '/projects' },
+  { label: 'Студия', path: 'studio/', match: '/studio' },
+  { label: 'Направления', path: 'services/', match: '/services' },
+  { label: 'Технологии', path: 'stack/', match: '/stack' },
+  { label: 'Процесс', path: 'process/', match: '/process' },
+  { label: 'Игра', path: 'game/', match: '/game' }
 ];
-
-const cases = {
-  icysell: {
-    ...projects[0],
-    eyebrow: 'CASE STUDY / WINDOWS APPLICATION',
-    lead: 'Инструментарий для Windows, который собирает системные действия и диагностику в одном понятном desktop-интерфейсе.',
-    role: 'Концепция продукта, интерфейс и разработка',
-    stack: 'Python · PySide6 · Windows · PowerShell',
-    overview: 'Icysell Windows задуман как единая рабочая оболочка для полезных системных инструментов. Вместо разрозненных команд и настроек пользователь получает структурированные разделы, понятные действия и обратную связь.',
-    challenge: 'Системные задачи часто распределены между разными окнами Windows, консольными командами и сторонними утилитами. Важно не просто объединить их, а сохранить управляемость: пользователь должен понимать, что именно будет запущено и к чему приведёт действие.',
-    approach: 'Проект строится вокруг модульной структуры: отдельные разделы для компонентов, программ, системы и журнала. Приоритет — читаемость интерфейса, логичная группировка операций и возможность расширять набор инструментов без превращения приложения в набор несвязанных кнопок.',
-    highlights: [
-      'Единая оболочка на PySide6 для системных инструментов.',
-      'Разделы приложения организованы по задачам, а не по внутренней реализации.',
-      'Отдельное внимание уделяется диагностике, системным исправлениям и работе с драйверами.',
-      'Журнал и обратная связь помогают понимать, какие действия выполняются.'
-    ],
-    note: 'Проект развивается. Актуальный код и состояние реализации — в репозитории.',
-    external: 'https://github.com/BONG-prod/Icysell-Windows',
-    externalLabel: 'Открыть репозиторий Icysell'
-  },
-  runner: {
-    ...projects[1],
-    eyebrow: 'CASE STUDY / BROWSER GAME',
-    lead: 'Небольшая браузерная аркада: десять визуально разных миров, автоматическое прохождение и возможность управлять персонажем самостоятельно.',
-    role: 'Геймплейная логика, Canvas-графика и веб-интеграция',
-    stack: 'JavaScript · HTML Canvas · CSS',
-    overview: 'BONG Runner — самостоятельная игра, встроенная в сайт BONG-prod как полноценный интерактивный проект. Игрок может наблюдать за автопилотом или взять управление на себя.',
-    challenge: 'Нужно было сделать игру, которая запускается без установки, работает в обычном браузере и остаётся понятной как на компьютере, так и на сенсорном экране.',
-    approach: 'Игровая сцена рисуется на Canvas. В интерфейсе есть выбор миров, счёт, жизни и прогресс, а управление доступно как с клавиатуры, так и через экранные кнопки. Автопилот анализирует препятствия и выбирает прыжок или уклонение.',
-    highlights: [
-      'Десять отдельных игровых миров с разным оформлением и наборами препятствий.',
-      'Автопилот и ручное управление в одном игровом режиме.',
-      'Клавиатурное и сенсорное управление: прыжок, уклонение и пауза.',
-      'Счёт, сбор предметов, жизни и локально сохраняемый лучший результат.'
-    ],
-    note: 'Игра доступна прямо на сайте — можно открыть и попробовать.',
-    play: true
-  },
-  website: {
-    ...projects[2],
-    eyebrow: 'CASE STUDY / WEB DESIGN & DEVELOPMENT',
-    lead: 'Собственный сайт BONG-prod: от визитки и портфолио до отдельных страниц проектов, направлений и интерактивной игры.',
-    role: 'Информационная архитектура, дизайн-система и frontend',
-    stack: 'React · Vite · CSS · React Bits',
-    overview: 'Сайт BONG-prod — не просто промо-экран, а центральная точка входа в проекты и направления работы. Он должен объяснять, чем занимается студия, показывать реальные работы и давать удобный путь к каждому проекту.',
-    challenge: 'Одностраничный формат с якорями не давал проектам достаточно места: портфолио терялось среди секций, а игра выглядела отдельным сайтом с другим брендингом. Требовалось собрать всё в цельную систему и дать каждому разделу собственный адрес.',
-    approach: 'Сайт организован как набор независимых страниц с общей шапкой, футером, цветовой системой и переключателем темы. Главная выполняет роль визитки, портфолио раскрывает проекты, а каждый кейс ведёт на отдельную страницу с описанием, технологиями и действиями.',
-    highlights: [
-      'Отдельные маршруты для портфолио, студии, услуг, технологий, процесса и контактов.',
-      'Самостоятельные страницы для кейсов, вместо небольших всплывающих окон.',
-      'Единая графитово-фиолетовая система с общей светлой и тёмной темой.',
-      'BONG Runner встроен в общую навигацию и визуальный язык сайта.'
-    ],
-    note: 'Этот кейс описывает сам сайт и его текущую архитектуру.',
-    play: false
-  }
-};
 
 function Arrow({ diagonal = false }) {
   return (
@@ -201,14 +205,6 @@ function Reveal({ children, className = '', delay = '' }) {
 function Header({ theme, onThemeToggle, pathname }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const navItems = [
-    ['Проекты', 'projects/', '/projects'],
-    ['Студия', 'studio/', '/studio'],
-    ['Направления', 'services/', '/services'],
-    ['Технологии', 'stack/', '/stack'],
-    ['Процесс', 'process/', '/process'],
-    ['Игра', 'game/', '/game']
-  ];
 
   return (
     <header className="site-header">
@@ -220,11 +216,19 @@ function Header({ theme, onThemeToggle, pathname }) {
             <small>INDEPENDENT DIGITAL STUDIO</small>
           </span>
         </a>
+
         <nav className={'main-nav' + (menuOpen ? ' is-open' : '')} aria-label="Основная навигация">
-          {navItems.map(([label, path, match]) => (
-            <a key={path} href={route(path)} onClick={closeMenu} aria-current={pathname.startsWith(match) ? 'page' : undefined} className={pathname.startsWith(match) ? 'is-active' : ''}>{label}</a>
+          {navItems.map((item) => (
+            <a
+              key={item.path}
+              href={route(item.path)}
+              onClick={closeMenu}
+              className={pathname.startsWith(item.match) ? 'is-active' : ''}
+              aria-current={pathname.startsWith(item.match) ? 'page' : undefined}
+            >{item.label}</a>
           ))}
         </nav>
+
         <div className="nav-actions">
           <button
             className="theme-toggle"
@@ -233,9 +237,7 @@ function Header({ theme, onThemeToggle, pathname }) {
             aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
             title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
           >{theme === 'dark' ? '☼' : '☾'}</button>
-          <a className="nav-cta" href={route('contact/')}>
-            <span>Связаться</span><Arrow diagonal />
-          </a>
+          <a className="nav-cta" href={route('contact/')}><span>Связаться</span><Arrow diagonal /></a>
           <button
             className={'menu-toggle' + (menuOpen ? ' is-open' : '')}
             type="button"
@@ -252,34 +254,47 @@ function Header({ theme, onThemeToggle, pathname }) {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="section-shell footer-main">
-        <a className="brand" href={route('')}>
-          <span className="brand-mark"><img src={asset('brand/logo.webp')} alt="" /></span>
-          <span className="brand-copy"><strong>BONG<span>-prod</span></strong><small>INDEPENDENT DIGITAL STUDIO</small></span>
-        </a>
-        <p>Цифровые продукты с вниманием к смыслу и деталям.</p>
-        <div className="footer-links">
+      <div className="footer-top section-shell">
+        <div className="footer-brand">
+          <a className="brand" href={route('')}>
+            <span className="brand-mark"><img src={asset('brand/logo.webp')} alt="" /></span>
+            <span className="brand-copy"><strong>BONG<span>-prod</span></strong><small>INDEPENDENT DIGITAL STUDIO</small></span>
+          </a>
+          <p>Дизайн, разработка и цифровые продукты с вниманием к деталям.</p>
+        </div>
+        <div className="footer-column">
+          <span>НАВИГАЦИЯ</span>
           <a href={route('projects/')}>Портфолио</a>
-          <a href={route('studio/')}>Студия</a>
+          <a href={route('studio/')}>О студии</a>
           <a href={route('services/')}>Направления</a>
+        </div>
+        <div className="footer-column">
+          <span>ИЗУЧИТЬ</span>
+          <a href={route('stack/')}>Технологии</a>
+          <a href={route('process/')}>Процесс работы</a>
           <a href={route('game/')}>BONG Runner <Arrow diagonal /></a>
         </div>
+        <div className="footer-column">
+          <span>НА СВЯЗИ</span>
+          <a href={route('contact/')}>Обсудить проект</a>
+          <a href="https://github.com/BONG-prod" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
+        </div>
       </div>
-      <div className="section-shell footer-bottom">
+      <div className="footer-bottom section-shell">
         <span>© {new Date().getFullYear()} BONG-prod</span>
-        <span>BUILT WITH CURIOSITY <b>✦</b></span>
+        <span>DESIGNED WITH INTENT <b>✳</b> BUILT TO WORK</span>
         <a href={route('')}>НА ГЛАВНУЮ ↑</a>
       </div>
     </footer>
   );
 }
 
-function PageIntro({ eyebrow, title, text, index }) {
+function PageIntro({ eyebrow, index, title, text, className = '' }) {
   return (
-    <section className="page-intro section-shell">
+    <section className={'page-intro section-shell ' + className}>
       <div className="page-breadcrumb"><a href={route('')}>BONG-prod</a><span>/</span><span>{eyebrow}</span></div>
       <Reveal>
-        <div className="section-kicker">{index ? index + ' / ' : ''}{eyebrow}</div>
+        <div className="section-kicker">{index} / {eyebrow}</div>
         <h1>{title}</h1>
         {text && <p>{text}</p>}
       </Reveal>
@@ -287,42 +302,54 @@ function PageIntro({ eyebrow, title, text, index }) {
   );
 }
 
-function Hero() {
+function ProjectArtwork({ id }) {
+  if (id === 'runner') {
+    return (
+      <div className="artwork artwork-runner">
+        <div className="artwork-noise" />
+        <img src={route('game/cover.svg')} alt="" loading="lazy" />
+        <span className="artwork-corner">BONG RUNNER / ARCADE</span>
+        <span className="artwork-index">02—10</span>
+      </div>
+    );
+  }
+
+  if (id === 'website') {
+    return (
+      <div className="artwork artwork-website">
+        <div className="browser-top"><span /><span /><span /><i>BONG-PROD / DIGITAL STUDIO</i></div>
+        <div className="website-sim">
+          <div className="website-sim-copy"><small>INDEPENDENT DIGITAL STUDIO</small><b>Make ideas<br /><em>work.</em></b><span /></div>
+          <div className="website-sim-orb" />
+          <div className="website-sim-cards"><i /><i /><i /></div>
+        </div>
+        <span className="artwork-corner">WEB EXPERIENCE / 2026</span>
+      </div>
+    );
+  }
+
   return (
-    <section className="hero section-shell">
-      <div className="hero-atmosphere" aria-hidden="true">
-        <Aurora colorStops={['#26006E', '#5405F2', '#A983FF', '#5405F2']} amplitude={0.8} blend={0.68} speed={0.38} height={0.46} scale={1.15} glow={0.5} brightness={0.78} layers={2} direction="bottom" mouseInteraction intro />
-      </div>
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <div className="hero-kicker"><span className="status-dot" /><BlurText text="INDEPENDENT DIGITAL STUDIO" animateBy="words" effect="blur" delay={70} stepDuration={0.35} direction="top" trigger="load" color="#B59AFF" className="hero-kicker-text" /></div>
-          <h1 className="hero-title">Создаю цифровые<span className="hero-title-accent"><GradientText colors={['#B79BFF', '#7D42FF', '#5405F2', '#B79BFF']} animationSpeed={7} variant="flow" scale={2.5} glow={0.18}>продукты.</GradientText></span></h1>
-          <p className="hero-description">BONG-prod — независимая цифровая студия. Разрабатываю Windows-приложения, веб-проекты и инструменты автоматизации. Здесь можно познакомиться с подходом, посмотреть реальные проекты и запустить игру.</p>
-          <div className="hero-actions">
-            <Magnet padding={65} magnetStrength={3} maxOffset={9}><a className="button button-primary" href={route('projects/')}>Смотреть портфолио <Arrow /></a></Magnet>
-            <Magnet padding={65} magnetStrength={3} maxOffset={8}><a className="button button-secondary" href={route('studio/')}>О студии <Arrow diagonal /></a></Magnet>
-          </div>
-          <div className="hero-meta"><span>DESIGN</span><i /><span>DEVELOPMENT</span><i /><span>AUTOMATION</span></div>
-        </div>
-        <div className="hero-visual">
-          <div className="hero-visual-orbit orbit-a" aria-hidden="true" /><div className="hero-visual-orbit orbit-b" aria-hidden="true" /><div className="hero-visual-glow" aria-hidden="true" />
-          <TiltedCard className="hero-tilted-card" imageSrc={asset('portfolio/crmp.webp')} altText="Визуальное превью интерфейса BONG-prod" captionText="BONG-prod / Digital studio" containerWidth="100%" containerHeight="420px" imageWidth="100%" imageHeight="100%" rotateAmplitude={7} scaleOnHover={1.025} showTooltip={false} glare={0.35} glareColor="#BCA5FF" shadow={0.55} parallax={0.45} gyroscope={false} trackWindow={false} intro>
-            <div className="tilted-card-overlay"><span className="tilted-card-label">CREATIVE / ENGINEERING</span><div className="tilted-card-wordmark">BONG<span>-prod</span></div><div className="tilted-card-bottom"><span>IDEAS INTO PRODUCTS</span><span className="tilted-card-index">001 — 026</span></div></div>
-          </TiltedCard>
-          <div className="floating-note note-top"><span className="note-symbol">✳</span><span><strong>Thoughtful design</strong><small>DETAIL MATTERS</small></span></div>
-          <div className="floating-note note-bottom"><span className="note-symbol note-symbol-violet">⌘</span><span><strong>Built to work</strong><small>NOT JUST TO LOOK GOOD</small></span></div>
-          <span className="hero-visual-caption">01 / DIGITAL STUDIO</span>
+    <div className="artwork artwork-icysell">
+      <div className="icysell-window">
+        <div className="icysell-titlebar"><span className="icysell-mark">I.</span><b>Icysell Windows</b><small>CONTROL CENTER</small><div><i /><i /><i /></div></div>
+        <div className="icysell-body">
+          <aside><span>OVERVIEW</span><i>▦　Главная</i><i>◈　Компоненты</i><i>▧　Программы</i><i>⌘　Система</i><i>◷　Журнал</i></aside>
+          <section><small>СИСТЕМА / ОБЗОР</small><h4>Всё под контролем.</h4><div className="icysell-metrics"><div><span>Состояние</span><b><i /> Система готова</b></div><div><span>Инструменты</span><b>01 — 12</b></div></div><div className="icysell-lines"><i /><i /><i /></div></section>
         </div>
       </div>
-      <div className="hero-bottom"><a href={route('projects/')} className="scroll-cue"><span className="scroll-cue-line" /> EXPLORE THE WORK <Arrow /></a><span className="hero-coordinate">BONG-PROD / DIGITAL STUDIO</span></div>
-    </section>
+      <span className="artwork-corner">DESKTOP / PRODUCT STUDY</span>
+    </div>
   );
 }
 
-function SectionHeading({ eyebrow, title, text, action }) {
+function SectionHeader({ eyebrow, title, text, action }) {
   return (
     <Reveal className="section-heading">
-      <div className="section-heading-main"><div className="section-kicker">{eyebrow}</div><h2>{title}</h2>{text && <p className="section-lead">{text}</p>}</div>
+      <div className="section-heading-copy">
+        <div className="section-kicker">{eyebrow}</div>
+        <h2>{title}</h2>
+        {text && <p>{text}</p>}
+      </div>
       {action && <div className="section-heading-action">{action}</div>}
     </Reveal>
   );
@@ -331,24 +358,25 @@ function SectionHeading({ eyebrow, title, text, action }) {
 function ProjectCard({ project, theme, index }) {
   return (
     <Reveal delay={'reveal-delay-' + (index % 3)}>
-      <SpotlightCard className={'project-card ' + project.visual} theme={theme} spotlightColor="#8E64FF" intensity={0.17} spotlightSize={290} borderGlow={0.55} softness={0.82} flare>
-        <a className="project-card-trigger" href={route(project.path)}>
-          <div className="project-visual">
-            <img src={project.image} alt="" loading="lazy" />
-            <span className="project-number">{project.number} / 03</span>
-            <span className="project-open"><Arrow diagonal /></span>
-            <div className="project-visual-shade" />
-            {project.id === 'icysell' && <span className="project-visual-monogram">I.</span>}
-            {project.id === 'runner' && <span className="project-visual-monogram runner-monogram">BR</span>}
-            {project.id === 'website' && <span className="project-visual-monogram website-monogram">WEB</span>}
-          </div>
-          <div className="project-info">
-            <span className="project-category">{project.category}</span>
+      <SpotlightCard
+        className={'project-card project-card--' + project.id}
+        theme={theme}
+        spotlightColor="#7D4BFF"
+        intensity={0.13}
+        spotlightSize={330}
+        borderGlow={0.36}
+        softness={0.9}
+        flare
+      >
+        <a className="project-card-link" href={route(project.path)}>
+          <ProjectArtwork id={project.id} />
+          <div className="project-card-info">
+            <div className="project-card-top"><span>{project.number} / 03</span><span>{project.label}</span></div>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
-            <div className="project-bottom">
-              <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              <span className="project-link-label">{project.linkLabel} <Arrow diagonal /></span>
+            <div className="project-card-bottom">
+              <div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+              <span className="project-card-arrow"><Arrow diagonal /></span>
             </div>
           </div>
         </a>
@@ -357,59 +385,106 @@ function ProjectCard({ project, theme, index }) {
   );
 }
 
-function ProjectsGrid({ theme, items = projects, three = false }) {
-  return <div className={'projects-grid' + (three ? ' projects-grid--three' : '')}>{items.map((project, index) => <ProjectCard key={project.id} project={project} theme={theme} index={index} />)}</div>;
-}
-
-function Stats() {
+function ProjectsGrid({ theme }) {
   return (
-    <section className="stats-section">
-      <div className="section-shell stats-grid">
-        <Reveal className="stat-item"><div className="stat-value"><CountUp from={0} to={10} duration={1.8} mode="roll" easing="easeOut" trigger="view" /> <span>миров</span></div><p>в BONG Runner</p></Reveal>
-        <Reveal delay="reveal-delay-1" className="stat-item"><div className="stat-value"><CountUp from={0} to={3} duration={1.5} mode="roll" easing="easeOut" trigger="view" /> <span>кейса</span></div><p>в портфолио</p></Reveal>
-        <Reveal delay="reveal-delay-2" className="stat-item"><div className="stat-value"><CountUp from={0} to={3} duration={1.3} mode="roll" easing="easeOut" trigger="view" /> <span>направления</span></div><p>Desktop / Web / Automation</p></Reveal>
-      </div>
-    </section>
+    <div className="showcase-grid">
+      {projects.map((project, index) => <ProjectCard key={project.id} project={project} theme={theme} index={index} />)}
+    </div>
   );
 }
 
-function HomeProjects({ theme }) {
+function HeroVisual() {
   return (
-    <section className="projects-section section-shell section-pad">
-      <SectionHeading eyebrow="SELECTED WORK / 01—03" title={<>Не слова — <GradientText colors={['#B79BFF', '#5405F2']} animationSpeed={8}>проекты.</GradientText></>} text="Три конкретных работы: Windows-приложение, браузерная игра и сам цифровой сайт BONG-prod." action={<a className="text-link" href={route('projects/')}>Всё портфолио <Arrow diagonal /></a>} />
-      <ProjectsGrid theme={theme} />
-    </section>
-  );
-}
-
-function GameFeature() {
-  return (
-    <section className="game-feature section-shell">
-      <div className="game-feature-visual"><img src={route('game/cover.svg')} alt="Обложка BONG Runner" loading="lazy" /><span className="game-feature-label">BONG-PROD / ARCADE PROJECT</span><span className="game-feature-mark">BR</span></div>
-      <div className="game-feature-copy">
-        <div className="section-kicker">A PLAYABLE PROJECT / 02</div>
-        <h2>Игра — тоже часть <GradientText colors={['#B79BFF', '#5405F2']} animationSpeed={8}>портфолио.</GradientText></h2>
-        <p>BONG Runner больше не отдельная страница «где-то рядом». Это один из проектов BONG-prod: с собственной страницей кейса, общей навигацией и прямым запуском в браузере.</p>
-        <div className="game-feature-meta"><span>10 WORLDS</span><span>AUTOPILOT</span><span>CANVAS GAME</span></div>
-        <div className="hero-actions"><a className="button button-primary" href={route('game/')}>Играть в BONG Runner <Arrow diagonal /></a><a className="text-link" href={route('projects/bong-runner/')}>История проекта <Arrow /></a></div>
+    <div className="hero-visual">
+      <div className="hero-visual-glow" />
+      <div className="hero-art-topline"><span>SELECTED WORK / 2026</span><span>001 — 003</span></div>
+      <div className="hero-art-main">
+        <div className="hero-art-left">
+          <span className="hero-art-index">BONG / 01</span>
+          <div className="hero-art-logo">B<span>↗</span></div>
+          <div className="hero-art-bottom"><b>DESIGN</b><i /><b>DEVELOPMENT</b><i /><b>DETAIL</b></div>
+        </div>
+        <div className="hero-art-right">
+          <div className="hero-art-window">
+            <div className="hero-art-window-top"><span /><span /><span /><b>WORKSPACE / 01</b></div>
+            <div className="hero-art-window-body">
+              <div className="hero-art-sidebar"><i /><i /><i /><i /><i /></div>
+              <div className="hero-art-board"><span>BUILD SOMETHING USEFUL</span><strong>Ideas<br />into <em>products.</em></strong><div className="hero-art-chart"><i /><i /><i /><i /><i /><i /><i /></div></div>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+      <div className="hero-art-foot"><span>INDEPENDENT DIGITAL STUDIO</span><span>GRAPHITE × VIOLET</span></div>
+      <div className="hero-float hero-float--one"><span>10</span><small>WORLDS IN BONG RUNNER</small></div>
+      <div className="hero-float hero-float--two"><span className="float-dot" /> <small>THOUGHTFUL BY DESIGN</small></div>
+    </div>
   );
 }
 
 function HomePage({ theme }) {
   return (
     <>
-      <Hero />
-      <HomeProjects theme={theme} />
-      <Stats />
-      <GameFeature />
-      <section className="home-studio section-pad">
-        <div className="section-shell home-studio-grid">
-          <Reveal><div className="section-kicker">A LITTLE ABOUT BONG-PROD</div><h2>Сначала смысл.<br /><GradientText colors={['#B79BFF', '#5405F2']} animationSpeed={9}>Потом код.</GradientText></h2><p>BONG-prod — независимая цифровая студия. Я соединяю разработку, интерфейсы и автоматизацию, чтобы превращать идеи в работающие продукты.</p><a className="text-link" href={route('studio/')}>Познакомиться со студией <Arrow diagonal /></a></Reveal>
-          <div className="home-studio-aside"><div><span>01</span><strong>Понятная структура</strong><p>Навигация и сценарии должны быть ясны до первого клика.</p></div><div><span>02</span><strong>Внимание к деталям</strong><p>Ритм, состояния, обратная связь и аккуратная реализация.</p></div><div><span>03</span><strong>Результат важнее шума</strong><p>Технологии подбираются под задачу, а не наоборот.</p></div></div>
+      <section className="home-hero section-shell">
+        <div className="home-hero-aurora"><Aurora colorStops={['#24006F', '#5405F2', '#9D73FF', '#5405F2']} amplitude={0.62} blend={0.76} speed={0.28} height={0.52} scale={1.1} glow={0.44} brightness={0.7} layers={2} direction="bottom" mouseInteraction intro /></div>
+        <div className="home-hero-copy">
+          <div className="hero-eyebrow"><span className="status-dot" /><BlurText text="INDEPENDENT DIGITAL STUDIO" animateBy="words" effect="blur" delay={55} stepDuration={0.32} direction="top" trigger="load" color="#BDA7FF" className="hero-eyebrow-text" /></div>
+          <h1>Превращаю идеи<br />в <GradientText colors={['#BDA7FF', '#8754FF', '#5405F2']} animationSpeed={8}>цифровые продукты.</GradientText></h1>
+          <p>BONG-prod — независимая цифровая студия. Разрабатываю Windows-приложения, веб-проекты и инструменты автоматизации. Здесь — реальные проекты, подход к работе и немного экспериментов.</p>
+          <div className="home-hero-actions">
+            <Magnet padding={70} magnetStrength={3} maxOffset={8}><a className="button button-primary" href={route('projects/')}>Смотреть портфолио <Arrow /></a></Magnet>
+            <a className="button button-quiet" href={route('studio/')}>Знакомство со студией <Arrow diagonal /></a>
+          </div>
+          <div className="hero-caption"><span>DESIGN / DEVELOPMENT / AUTOMATION</span><span>INDEPENDENT BY NATURE</span></div>
+        </div>
+        <HeroVisual />
+        <div className="home-hero-bottom"><span>01 / DIGITAL STUDIO</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section className="home-proof section-shell">
+        <div className="proof-label"><span className="section-kicker">A FEW THINGS ALREADY BUILT</span><p>Не обещания — конкретные результаты и проекты.</p></div>
+        <div className="proof-metrics">
+          <div><b><CountUp from={0} to={3} duration={1.5} mode="roll" easing="easeOut" trigger="view" /></b><span>публичных кейса</span></div>
+          <div><b><CountUp from={0} to={10} duration={1.8} mode="roll" easing="easeOut" trigger="view" /></b><span>игровых миров</span></div>
+          <div><b><CountUp from={0} to={3} duration={1.35} mode="roll" easing="easeOut" trigger="view" /></b><span>направления работы</span></div>
         </div>
       </section>
+
+      <section className="home-work section-shell section-pad">
+        <SectionHeader
+          eyebrow="SELECTED WORK / 01—03"
+          title={<>Немного разного.<br /><GradientText colors={['#BDA7FF', '#5405F2']} animationSpeed={9}>Один подход.</GradientText></>}
+          text="Каждая работа решает свою задачу — от системного приложения до интерактивного опыта в браузере."
+          action={<a className="text-link" href={route('projects/')}>Всё портфолио <Arrow diagonal /></a>}
+        />
+        <ProjectsGrid theme={theme} />
+      </section>
+
+      <section className="home-interlude section-shell">
+        <div className="interlude-art">
+          <div className="interlude-art-orbit orbit-one" /><div className="interlude-art-orbit orbit-two" />
+          <img src={route('game/cover.svg')} alt="BONG Runner — обложка игры" loading="lazy" />
+          <span className="interlude-stamp">PLAY<br />/ 02</span>
+        </div>
+        <div className="interlude-copy">
+          <span className="section-kicker">A SIDE PROJECT WITH A PULSE</span>
+          <h2>Не только<br />серьёзные <GradientText colors={['#BDA7FF', '#5405F2']}>инструменты.</GradientText></h2>
+          <p>BONG Runner — браузерная аркада, которую можно запустить в пару кликов. Десять миров, автопилот, ручное управление и собственная игровая атмосфера.</p>
+          <div className="interlude-meta"><span>10 WORLDS</span><span>AUTOPILOT</span><span>CANVAS GAME</span></div>
+          <div className="interlude-actions"><a className="button button-primary" href={route('game/')}>Запустить игру <Arrow diagonal /></a><a className="text-link" href={route('projects/bong-runner/')}>История проекта <Arrow /></a></div>
+        </div>
+      </section>
+
+      <section className="home-philosophy">
+        <div className="section-shell philosophy-grid">
+          <div className="philosophy-lead"><span className="section-kicker">HOW I THINK ABOUT DIGITAL PRODUCTS</span><h2>Сначала смысл.<br /><GradientText colors={['#BDA7FF', '#5405F2']}>Потом форма.</GradientText></h2><p>Хороший продукт не должен заставлять человека разбираться в том, как он устроен внутри. Он должен помогать ему сделать то, зачем он пришёл.</p><a className="text-link" href={route('studio/')}>Больше об авторском подходе <Arrow diagonal /></a></div>
+          <div className="philosophy-list">
+            <div><span>01</span><div><b>Ясность важнее сложности</b><p>У каждого экрана и элемента должна быть понятная задача.</p></div><i>↗</i></div>
+            <div><span>02</span><div><b>Детали создают качество</b><p>Ритм, отступы, состояния и обратная связь — не мелочи.</p></div><i>✳</i></div>
+            <div><span>03</span><div><b>Технологии служат продукту</b><p>Выбор инструмента начинается с требований, а не трендов.</p></div><i>⌘</i></div>
+          </div>
+        </div>
+      </section>
+
       <ContactBanner />
     </>
   );
@@ -418,59 +493,66 @@ function HomePage({ theme }) {
 function ProjectsPage({ theme }) {
   return (
     <>
-      <PageIntro eyebrow="PORTFOLIO" index="01" title={<>Работы, которые можно <GradientText colors={['#B79BFF', '#5405F2']}>открыть.</GradientText></>} text="Здесь собраны конкретные проекты, а не абстрактный список навыков. У каждого кейса — отдельная страница с задачей, подходом, технологиями и ссылками." />
-      <section className="section-shell page-section projects-page-section">
-        <div className="portfolio-summary"><span>03 PROJECTS</span><span>DESKTOP · WEB · GAME</span><span>LAST UPDATED 2026</span></div>
-        <ProjectsGrid theme={theme} three />
+      <PageIntro
+        eyebrow="PORTFOLIO"
+        index="01"
+        className="portfolio-intro"
+        title={<>Работы, которые<br /><GradientText colors={['#BDA7FF', '#5405F2']}>говорят сами за себя.</GradientText></>}
+        text="Здесь собраны конкретные проекты, а не абстрактный список навыков. Открой кейс, чтобы посмотреть на задачу, ход работы, технологии и результат."
+      />
+      <section className="portfolio-index section-shell">
+        <div className="portfolio-index-top"><span>SELECTED PROJECTS</span><span>03 CASES / 2026</span><span>DESKTOP · WEB · GAME</span></div>
+        <ProjectsGrid theme={theme} />
       </section>
-      <section className="section-shell portfolio-note">
-        <span className="section-kicker">ABOUT THE SELECTION</span>
-        <p>В портфолио показаны опубликованные проекты и сам сайт. Направления вроде веб-интерфейсов и автоматизации вынесены в отдельный раздел услуг — они не оформлены как вымышленные завершённые кейсы.</p>
-        <a className="text-link" href={route('services/')}>Посмотреть направления работы <Arrow diagonal /></a>
+      <section className="portfolio-note section-shell">
+        <span className="section-kicker">A NOTE ABOUT THE WORK</span>
+        <p>В портфолио представлены опубликованные проекты и сайт BONG-prod. Направления вроде CRM и Discord-интеграций вынесены в список компетенций и не выдаются за завершённые клиентские кейсы.</p>
       </section>
+      <ContactBanner compact />
     </>
   );
 }
 
-function CasePage({ id, theme }) {
+function CasePage({ id }) {
   const item = cases[id];
   return (
     <>
       <section className="case-hero section-shell">
         <div className="page-breadcrumb"><a href={route('')}>BONG-prod</a><span>/</span><a href={route('projects/')}>Портфолио</a><span>/</span><span>{item.title}</span></div>
         <div className="case-hero-grid">
-          <Reveal className="case-heading">
-            <div className="section-kicker">{item.eyebrow}</div>
+          <Reveal className="case-intro-copy">
+            <span className="section-kicker">{item.eyebrow}</span>
             <h1>{item.title}</h1>
             <p>{item.lead}</p>
             <div className="tag-list case-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
             <div className="case-actions">
               {item.play && <a className="button button-primary" href={route('game/')}>Запустить игру <Arrow diagonal /></a>}
-              {item.external && <a className="button button-primary" href={item.external} target="_blank" rel="noreferrer">{item.externalLabel} <Arrow diagonal /></a>}
-              <a className="button button-secondary" href={route('projects/')}>Все проекты</a>
+              {item.external && <a className="button button-primary" href={item.external} target="_blank" rel="noreferrer">Открыть репозиторий <Arrow diagonal /></a>}
+              <a className="text-link" href={route('projects/')}>Все проекты <Arrow /></a>
             </div>
           </Reveal>
-          <Reveal className={'case-cover ' + item.visual}><img src={item.image} alt="" /><span className="case-cover-index">{item.number} / PORTFOLIO</span><span className="case-cover-brand">BONG<span>-prod</span></span></Reveal>
+          <Reveal className="case-hero-art"><ProjectArtwork id={item.id} /><span className="case-art-caption">BONG-PROD / PROJECT ARCHIVE</span></Reveal>
         </div>
       </section>
-      <section className="section-shell case-body">
+
+      <section className="case-story section-shell">
         <div className="case-overview">
-          <Reveal><div className="section-kicker">OVERVIEW</div><h2>О проекте.</h2><p>{item.overview}</p></Reveal>
-          <Reveal className="case-facts">
-            <div><span>МОЯ РОЛЬ</span><strong>{item.role}</strong></div>
-            <div><span>ТЕХНОЛОГИИ</span><strong>{item.stack}</strong></div>
-            <div><span>ТИП ПРОЕКТА</span><strong>{item.category}</strong></div>
-          </Reveal>
+          <div><span className="section-kicker">THE OVERVIEW</span><h2>О проекте.</h2><p>{item.overview}</p></div>
+          <div className="case-facts">
+            <div><span>МОЯ РОЛЬ</span><b>{item.role}</b></div>
+            <div><span>ТЕХНОЛОГИИ</span><b>{item.stack}</b></div>
+            <div><span>НАПРАВЛЕНИЕ</span><b>{item.category}</b></div>
+          </div>
         </div>
-        <div className="case-story-grid">
-          <Reveal className="case-story"><span className="section-kicker">01 / THE CHALLENGE</span><h3>Задача.</h3><p>{item.challenge}</p></Reveal>
-          <Reveal className="case-story"><span className="section-kicker">02 / THE APPROACH</span><h3>Подход.</h3><p>{item.approach}</p></Reveal>
+        <div className="case-chapters">
+          <article><span>01 / THE CHALLENGE</span><h3>Задача.</h3><p>{item.challenge}</p></article>
+          <article><span>02 / THE APPROACH</span><h3>Подход.</h3><p>{item.approach}</p></article>
         </div>
-        <Reveal className="case-highlights">
-          <div><span className="section-kicker">03 / KEY POINTS</span><h2>Ключевые особенности.</h2></div>
-          <ul>{item.highlights.map((point, index) => <li key={point}><span>0{index + 1}</span><p>{point}</p></li>)}</ul>
-        </Reveal>
-        <div className="case-note"><span>NOTE</span><p>{item.note}</p></div>
+        <div className="case-points">
+          <div><span className="section-kicker">03 / KEY DETAILS</span><h2>Из чего состоит<br />решение.</h2></div>
+          <ul>{item.points.map((point, index) => <li key={point}><span>0{index + 1}</span><p>{point}</p></li>)}</ul>
+        </div>
+        <div className="case-note"><span>STATUS / NOTE</span><p>{item.note}</p></div>
       </section>
       <ContactBanner compact />
     </>
@@ -478,20 +560,28 @@ function CasePage({ id, theme }) {
 }
 
 function StudioPage({ theme }) {
+  const principles = [
+    ['01', 'Сначала понять', 'Ясная задача и понятный пользовательский сценарий важнее раннего выбора технологии.'],
+    ['02', 'Уважать детали', 'Отступы, состояния, тексты, ошибки и адаптивность — часть продукта, а не финальный декор.'],
+    ['03', 'Не усложнять', 'Интерфейс должен помогать, а техническая архитектура — поддерживать развитие, а не мешать ему.']
+  ];
   return (
     <>
-      <PageIntro eyebrow="THE STUDIO" index="02" title={<>Не просто код.<br /><GradientText colors={['#B79BFF', '#5405F2']}>Осмысленные продукты.</GradientText></>} text="BONG-prod — независимая цифровая студия, в которой разработка начинается с понимания задачи, а заканчивается работающим и понятным решением." />
-      <section className="section-shell studio-page-grid">
-        <Reveal className="studio-page-lead"><div className="section-kicker">WHY BONG-PROD</div><h2>Сложное —<br />понятно.</h2><p>Хороший цифровой продукт не должен заставлять человека разбираться в том, как он устроен внутри. Он должен помогать решить задачу. Поэтому интерфейс, техническая реализация и поведение продукта проектируются вместе.</p></Reveal>
-        <div className="studio-page-values">
-          {[
-            ['01', 'Ясность', 'У каждого экрана и элемента есть задача. Ничего не добавляется просто ради заполнения пространства.'],
-            ['02', 'Аккуратность', 'Состояния, детали, ошибки и адаптивность так же важны, как первый экран.'],
-            ['03', 'Практичность', 'Результат оценивается по тому, насколько хорошо он работает в реальном сценарии.']
-          ].map(([n, title, body], index) => <Reveal key={n} delay={'reveal-delay-' + index}><SpotlightCard className="studio-page-value" theme={theme} spotlightColor="#7E4AFF" intensity={0.12} spotlightSize={260} borderGlow={0.35}><span>{n}</span><div><h3>{title}</h3><p>{body}</p></div><b>{['✳', '↗', '⌘'][index]}</b></SpotlightCard></Reveal>)}
-        </div>
+      <PageIntro eyebrow="THE STUDIO" index="02" title={<>Думать о продукте.<br /><GradientText colors={['#BDA7FF', '#5405F2']}>Не только о коде.</GradientText></>} text="BONG-prod — независимая цифровая студия на стыке разработки, интерфейсов и автоматизации. Здесь идея проходит путь от задачи до работающего решения." />
+      <section className="studio-manifesto section-shell">
+        <div className="manifesto-statement"><span className="section-kicker">A SIMPLE PRINCIPLE</span><h2>Хороший продукт<br />чувствуется <em>простым.</em></h2></div>
+        <div className="manifesto-copy"><p>За простым опытом обычно стоит много продуманных решений. Что показать первым? Как объяснить сложное? Где убрать лишний шаг? Именно эти вопросы формируют подход к каждому проекту.</p><a className="text-link" href={route('projects/')}>Посмотреть работы <Arrow diagonal /></a></div>
       </section>
-      <section className="section-shell studio-quote"><span className="section-kicker">THE PRINCIPLE</span><p>«Сначала понять, что нужно человеку. Потом решить, как это сделать. И только после этого выбирать эффекты и технологии».</p><a className="text-link" href={route('projects/')}>Посмотреть проекты <Arrow diagonal /></a></section>
+      <section className="studio-values section-shell">
+        {principles.map(([n, title, text], index) => (
+          <Reveal key={n} delay={'reveal-delay-' + index}>
+            <SpotlightCard className="studio-value" theme={theme} spotlightColor="#7D4BFF" intensity={0.12} spotlightSize={280} borderGlow={0.3}>
+              <span>{n}</span><div><h3>{title}</h3><p>{text}</p></div><i>{['✳', '↗', '⌘'][index]}</i>
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </section>
+      <section className="studio-bottom section-shell"><div><span className="section-kicker">INDEPENDENT / INTENTIONAL / ITERATIVE</span><p>От небольшого инструмента до цифрового продукта — важнее всего, чтобы результат был понятен, полезен и хорошо собран.</p></div><a className="button button-primary" href={route('contact/')}>Обсудить идею <Arrow diagonal /></a></section>
     </>
   );
 }
@@ -499,26 +589,42 @@ function StudioPage({ theme }) {
 function ServicesPage({ theme }) {
   return (
     <>
-      <PageIntro eyebrow="CAPABILITIES" index="03" title={<>Чем могу быть <GradientText colors={['#B79BFF', '#5405F2']}>полезен.</GradientText></>} text="Три основных направления работы. Состав конкретной задачи и технологии подбираются после обсуждения требований и ожидаемого результата." />
-      <section className="section-shell page-section services-page-grid">
-        {capabilities.map((item, index) => <Reveal key={item.number} delay={'reveal-delay-' + index}><SpotlightCard className="service-detail-card" theme={theme} spotlightColor="#8B5CFF" intensity={0.14} spotlightSize={250} borderGlow={0.42}><div className="capability-top"><span>{item.number} / 03</span><span className="capability-symbol">{['▧', '↗', '⌘'][index]}</span></div><span className="service-subtitle">{item.subtitle}</span><h2>{item.title}</h2><p>{item.description}</p><div className="service-items">{item.items.map(point => <span key={point}><b>↗</b>{point}</span>)}</div><div className="capability-stack">{item.stack}</div></SpotlightCard></Reveal>)}
+      <PageIntro eyebrow="CAPABILITIES" index="03" title={<>Три направления.<br /><GradientText colors={['#BDA7FF', '#5405F2']}>Одна цель.</GradientText></>} text="Выбираю подход и технологии под конкретную задачу. Ниже — основные форматы продуктов и задач, над которыми работаю." />
+      <section className="services-grid section-shell">
+        {services.map((service, index) => (
+          <Reveal key={service.number} delay={'reveal-delay-' + index}>
+            <SpotlightCard className={'service-card service-card--' + service.number} theme={theme} spotlightColor="#8755FF" intensity={0.14} spotlightSize={280} borderGlow={0.35}>
+              <div className="service-top"><span>{service.number} / 03</span><b>{['▧', '◩', '⌘'][index]}</b></div>
+              <span className="service-subtitle">{service.subtitle}</span>
+              <h2>{service.title}</h2>
+              <p>{service.description}</p>
+              <ul>{service.bullets.map(point => <li key={point}>{point}</li>)}</ul>
+              <div className="service-stack">{service.stack}</div>
+            </SpotlightCard>
+          </Reveal>
+        ))}
       </section>
-      <section className="section-shell service-process"><div><div className="section-kicker">START WITH A CONVERSATION</div><h2>Сначала — задача.<br /><GradientText colors={['#B79BFF', '#5405F2']}>Потом решение.</GradientText></h2><p>Опиши идею, текущую проблему и то, что должно измениться. Так будет проще определить объём, приоритеты и подходящий формат реализации.</p></div><a className="button button-primary" href={route('contact/')}>Обсудить проект <Arrow diagonal /></a></section>
+      <section className="service-cta section-shell"><div><span className="section-kicker">START WITH THE PROBLEM</span><h2>Есть задача?<br /><GradientText colors={['#BDA7FF', '#5405F2']}>Найдём решение.</GradientText></h2><p>Расскажи, что хочешь улучшить или создать. Начнём с цели и ограничений — это поможет выбрать подходящий формат работы.</p></div><a className="button button-primary" href={route('contact/')}>Обсудить проект <Arrow diagonal /></a></section>
     </>
   );
 }
 
 function StackPage() {
   const groups = [
-    ['FRONTEND / WEB', 'React', 'JavaScript', 'HTML', 'CSS', 'Vite'],
-    ['DESKTOP / SYSTEM', 'Python', 'PySide6', 'PowerShell', 'Windows'],
-    ['TOOLS / DELIVERY', 'Git', 'GitHub', 'GitHub Actions', 'Canvas API']
+    ['01', 'WEB / FRONTEND', ['React', 'JavaScript', 'HTML', 'CSS', 'Vite']],
+    ['02', 'DESKTOP / SYSTEM', ['Python', 'PySide6', 'PowerShell', 'Windows']],
+    ['03', 'TOOLS / DELIVERY', ['Git', 'GitHub', 'GitHub Actions', 'Canvas API']]
   ];
   return (
     <>
-      <PageIntro eyebrow="TECHNOLOGY STACK" index="04" title={<>Инструменты —<br /><GradientText colors={['#B79BFF', '#5405F2']}>под задачу.</GradientText></>} text="Стек не является самоцелью. Выбор зависит от продукта, среды, требований к поддержке и сценариев использования." />
-      <section className="stack-page-loop"><div className="section-shell"><div className="section-kicker">TOOLS OF THE TRADE</div><div className="stack-heading"><h2>Технологии, с которыми я работаю.</h2><p>Часть инструментов применяется в опубликованных проектах, часть — в рабочих процессах и экспериментах.</p></div></div><div className="stack-loop-wrap"><LogoLoop logos={technologies} speed={72} direction="left" logoHeight={32} gap={54} labels="inline" fadeOut fadeOutWidth={0.09} muted={0.25} scaleOnHover draggable={false} intro ariaLabel="Технологии BONG-prod" className="stack-logo-loop" /></div></section>
-      <section className="section-shell stack-groups">{groups.map(([title, ...items], index) => <Reveal key={title} delay={'reveal-delay-' + index}><div className="stack-group"><span className="section-kicker">0{index + 1} / {title}</span><div>{items.map(item => <span key={item}>{item}</span>)}</div></div></Reveal>)}</section>
+      <PageIntro eyebrow="TECHNOLOGY STACK" index="04" title={<>Инструменты под<br /><GradientText colors={['#BDA7FF', '#5405F2']}>конкретную задачу.</GradientText></>} text="Технологии — это средство. Выбор зависит от продукта, среды, требований к поддержке и реального сценария использования." />
+      <section className="stack-feature">
+        <div className="section-shell stack-feature-copy"><span className="section-kicker">TOOLS OF THE TRADE</span><h2>Рабочий стек<br /><em>без культа технологий.</em></h2><p>Стараюсь выбирать понятные и поддерживаемые решения. Важнее не модное название инструмента, а то, насколько хорошо он подходит задаче.</p></div>
+        <div className="stack-loop-wrap"><LogoLoop logos={technologies} speed={64} direction="left" logoHeight={30} gap={46} labels="inline" fadeOut fadeOutWidth={0.1} muted={0.18} scaleOnHover draggable={false} intro ariaLabel="Технологии BONG-prod" className="stack-logo-loop" /></div>
+      </section>
+      <section className="stack-groups section-shell">
+        {groups.map(([n, title, items]) => <Reveal key={n}><div className="stack-group"><span>{n} / {title}</span><div>{items.map(item => <b key={item}>{item}</b>)}</div></div></Reveal>)}
+      </section>
     </>
   );
 }
@@ -526,26 +632,32 @@ function StackPage() {
 function ProcessPage({ theme }) {
   return (
     <>
-      <PageIntro eyebrow="WORKFLOW" index="05" title={<>Прозрачный путь<br /><GradientText colors={['#B79BFF', '#5405F2']}>от идеи к запуску.</GradientText></>} text="Без загадочных этапов и лишней сложности. На каждом шаге понятно, что делаем, зачем и какой результат должен получиться." />
-      <section className="section-shell page-section process-page-grid">
-        {processSteps.map((item, index) => <Reveal key={item.number} delay={'reveal-delay-' + index}><GlareHover className="process-card-glare" width="100%" height="100%" background="var(--surface)" borderColor="var(--line)" borderRadius="18px" glareColor="#A78BFA" glareOpacity={0.28} glareSize={42} softness={0.75} transitionDuration={700}><article className="process-detail-card"><span className="process-number">{item.number}</span><span className="process-marker">{['◉', '⌗', '⌘', '↗'][index]}</span><h2>{item.title}</h2><p>{item.description}</p><ul>{item.details.map(detail => <li key={detail}>{detail}</li>)}</ul></article></GlareHover></Reveal>)}
+      <PageIntro eyebrow="WORKFLOW" index="05" title={<>От первой мысли<br /><GradientText colors={['#BDA7FF', '#5405F2']}>до работающего продукта.</GradientText></>} text="Процесс прозрачен: сначала определяем цель, затем проектируем, разрабатываем и проверяем результат. Каждый шаг приближает продукт к реальному использованию." />
+      <section className="process-timeline section-shell">
+        {processSteps.map((step, index) => (
+          <Reveal key={step.number} delay={'reveal-delay-' + index}>
+            <GlareHover className="process-step-wrap" width="100%" height="100%" background="var(--surface)" borderColor="var(--line)" borderRadius="18px" glareColor="#A78BFF" glareOpacity={0.2} glareSize={32} softness={0.8} transitionDuration={700}>
+              <article className="process-step"><span className="process-step-number">{step.number}</span><div><h2>{step.title}</h2><p>{step.description}</p><small>{step.deliverable}</small></div><b>{['◉', '⌗', '⌘', '↗'][index]}</b></article>
+            </GlareHover>
+          </Reveal>
+        ))}
       </section>
-      <section className="section-shell process-footnote"><span className="section-kicker">NO BLACK BOX</span><p>Объём работы и сроки зависят от конкретной задачи. До начала реализации фиксируем ожидаемый результат и основные этапы, чтобы не превращать разработку в бесконечное движение без цели.</p></section>
+      <section className="process-promise section-shell"><span className="section-kicker">NO BLACK BOX</span><p>До начала реализации важно согласовать ожидаемый результат и основные этапы. Объём и сроки зависят от конкретной задачи — никаких выдуманных универсальных сроков.</p></section>
     </>
   );
 }
 
 function ContactBanner({ compact = false }) {
   return (
-    <section className={'contact-section section-shell' + (compact ? ' contact-section--compact' : '')}>
-      <div className="contact-orb" aria-hidden="true" />
-      <Reveal className="contact-content">
-        <div className="section-kicker">HAVE AN IDEA?</div>
-        <h2>{compact ? <>Обсудим <GradientText colors={['#D0BEFF', '#5405F2']}>проект?</GradientText></> : <>Есть идея?<br /><GradientText colors={['#D0BEFF', '#8B5CFF', '#5405F2']}>Давай воплотим.</GradientText></>}</h2>
-        <p>Расскажи, что хочешь создать или какую задачу решить. Начнём с сути и подберём подходящий формат.</p>
-        <div className="contact-actions"><Magnet padding={75} magnetStrength={3} maxOffset={10}><GlareHover width="auto" height="auto" borderRadius="999px" borderColor="rgba(255,255,255,.18)" glareColor="#FFFFFF" glareOpacity={0.5} glareSize={28} softness={0.65} className="contact-glare"><a className="button button-primary button-large" href="https://github.com/BONG-prod" target="_blank" rel="noreferrer">Связаться через GitHub <Arrow diagonal /></a></GlareHover></Magnet></div>
-        <span className="contact-footnote">GOOD IDEAS DESERVE GOOD EXECUTION.</span>
+    <section className={'contact-banner section-shell' + (compact ? ' contact-banner--compact' : '')}>
+      <div className="contact-banner-glow" />
+      <Reveal className="contact-banner-content">
+        <span className="section-kicker">{compact ? 'NEXT / START A CONVERSATION' : 'HAVE AN IDEA?'}</span>
+        <h2>{compact ? <>Следующий проект<br /><GradientText colors={['#D0BEFF', '#8050FF', '#5405F2']}>может начаться здесь.</GradientText></> : <>Давай создадим<br /><GradientText colors={['#D0BEFF', '#8050FF', '#5405F2']}>что-то полезное.</GradientText></>}</h2>
+        <p>Есть идея для приложения, сайта или инструмента автоматизации? Расскажи о задаче — начнём с сути.</p>
+        <div className="contact-banner-actions"><Magnet padding={70} magnetStrength={3} maxOffset={8}><GlareHover width="auto" height="auto" borderRadius="999px" borderColor="rgba(255,255,255,.2)" glareColor="#fff" glareOpacity={0.35} glareSize={25} softness={0.7} className="contact-banner-glare"><a className="button button-primary button-large" href={route('contact/')}>Обсудить проект <Arrow diagonal /></a></GlareHover></Magnet><a className="text-link" href="https://github.com/BONG-prod" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a></div>
       </Reveal>
+      <div className="contact-banner-mark">B<span>—</span>P</div>
     </section>
   );
 }
@@ -553,22 +665,35 @@ function ContactBanner({ compact = false }) {
 function ContactPage() {
   return (
     <>
-      <PageIntro eyebrow="CONTACT" index="06" title={<>Давай сделаем<br /><GradientText colors={['#B79BFF', '#5405F2']}>что-то полезное.</GradientText></>} text="Есть идея для приложения, сайта или автоматизации? Напиши — обсудим задачу, ограничения и возможный путь к результату." />
-      <section className="section-shell contact-page-grid">
-        <Reveal className="contact-page-main"><span className="section-kicker">LET'S TALK</span><h2>Открыт к интересным задачам и экспериментам.</h2><p>Самый простой способ начать — написать через GitHub. Можно приложить описание, ссылку на текущий проект или скриншоты проблемы.</p><a className="button button-primary" href="https://github.com/BONG-prod" target="_blank" rel="noreferrer">Открыть GitHub <Arrow diagonal /></a></Reveal>
-        <div className="contact-page-links"><a href="https://github.com/BONG-prod" target="_blank" rel="noreferrer"><span>GITHUB PROFILE</span><strong>BONG-prod <Arrow diagonal /></strong><small>Проекты, репозитории и обсуждение задач.</small></a><a href={route('projects/')}><span>PORTFOLIO</span><strong>Работы и кейсы <Arrow diagonal /></strong><small>Посмотри, что уже сделано.</small></a><a href={route('game/')}><span>INTERACTIVE PROJECT</span><strong>BONG Runner <Arrow diagonal /></strong><small>Запусти игру прямо в браузере.</small></a></div>
+      <PageIntro eyebrow="CONTACT" index="06" title={<>Есть идея?<br /><GradientText colors={['#BDA7FF', '#5405F2']}>Начнём с разговора.</GradientText></>} text="Опиши задачу, продукт или проблему, которую хочешь решить. Можно приложить ссылки, материалы или скриншоты — так будет проще понять контекст." />
+      <section className="contact-page section-shell">
+        <Reveal className="contact-card-main"><span className="section-kicker">LET'S BUILD SOMETHING</span><h2>Открыт к интересным проектам и экспериментам.</h2><p>Начать можно с сообщения через GitHub. Расскажи, что нужно сделать и какой результат ты ожидаешь.</p><a className="button button-primary" href="https://github.com/BONG-prod" target="_blank" rel="noreferrer">Написать на GitHub <Arrow diagonal /></a></Reveal>
+        <div className="contact-route-list">
+          <a href="https://github.com/BONG-prod" target="_blank" rel="noreferrer"><span>01 / PROFILE</span><b>GitHub BONG-prod <Arrow diagonal /></b><small>Репозитории, проекты и обсуждение задач.</small></a>
+          <a href={route('projects/')}><span>02 / WORK</span><b>Портфолио <Arrow diagonal /></b><small>Посмотреть опубликованные проекты и кейсы.</small></a>
+          <a href={route('game/')}><span>03 / EXPERIMENT</span><b>BONG Runner <Arrow diagonal /></b><small>Попробовать интерактивный проект.</small></a>
+        </div>
       </section>
     </>
   );
 }
 
 function NotFound() {
-  return <section className="section-shell not-found"><span className="section-kicker">404 / PAGE NOT FOUND</span><h1>Такой страницы<br /><GradientText colors={['#B79BFF', '#5405F2']}>пока нет.</GradientText></h1><p>Возможно, ссылка устарела или адрес введён с ошибкой.</p><a className="button button-primary" href={route('')}>На главную <Arrow /></a></section>;
+  return (
+    <section className="not-found section-shell">
+      <span className="section-kicker">404 / NOT FOUND</span>
+      <h1>Здесь пока<br /><GradientText colors={['#BDA7FF', '#5405F2']}>ничего нет.</GradientText></h1>
+      <p>Возможно, адрес устарел или в нём допущена ошибка.</p>
+      <a className="button button-primary" href={route('')}>На главную <Arrow /></a>
+    </section>
+  );
 }
 
 function getPathname() {
   const basePath = new URL(BASE, window.location.origin).pathname;
-  const raw = window.location.pathname.startsWith(basePath) ? window.location.pathname.slice(basePath.length) : window.location.pathname.replace(/^\/+/, '');
+  const raw = window.location.pathname.startsWith(basePath)
+    ? window.location.pathname.slice(basePath.length)
+    : window.location.pathname.replace(/^\/+/, '');
   return '/' + raw.replace(/^\/+|\/+$/g, '');
 }
 
@@ -581,7 +706,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F4F2FA' : '#121212');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F3F1F8' : '#121212');
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* Storage can be disabled. */ }
   }, [theme]);
 
@@ -589,27 +714,27 @@ export default function App() {
     const nodes = document.querySelectorAll('.reveal');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || !('IntersectionObserver' in window)) {
-      nodes.forEach((node) => node.classList.add('is-visible'));
+      nodes.forEach(node => node.classList.add('is-visible'));
       return undefined;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    nodes.forEach((node) => observer.observe(node));
+    nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, [pathname]);
 
   let page;
   if (pathname === '/') page = <HomePage theme={theme} />;
   else if (pathname === '/projects') page = <ProjectsPage theme={theme} />;
-  else if (pathname === '/projects/icysell') page = <CasePage id="icysell" theme={theme} />;
-  else if (pathname === '/projects/bong-runner') page = <CasePage id="runner" theme={theme} />;
-  else if (pathname === '/projects/bong-prod') page = <CasePage id="website" theme={theme} />;
+  else if (pathname === '/projects/icysell') page = <CasePage id="icysell" />;
+  else if (pathname === '/projects/bong-runner') page = <CasePage id="runner" />;
+  else if (pathname === '/projects/bong-prod') page = <CasePage id="website" />;
   else if (pathname === '/studio') page = <StudioPage theme={theme} />;
   else if (pathname === '/services') page = <ServicesPage theme={theme} />;
   else if (pathname === '/stack') page = <StackPage />;
