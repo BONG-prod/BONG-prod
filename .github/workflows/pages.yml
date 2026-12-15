@@ -1,11 +1,12 @@
-name: Deploy Icysell + BONG Runner to GitHub Pages
+name: Deploy BONG-prod React Studio + BONG Runner to GitHub Pages
 
 on:
   push:
     branches:
       - main
     paths:
-      - "site/**"
+      - "web/**"
+      - "site/assets/**"
       - "game/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -29,18 +30,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate JavaScript and compressed assets
-        run: |
-          node --check game/game.js
-          node --check game/theme.js
-          node -e "const fs=require('fs'),z=require('zlib');new Function(z.gunzipSync(fs.readFileSync('site/app.js.gz')).toString('utf8'));"
-          gzip -t site/app.js.gz site/styles.css.gz
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-      - name: Build combined website
+      - name: Install dependencies
+        run: npm install --prefix web
+
+      - name: Build React website
+        run: npm run build --prefix web
+
+      - name: Assemble website and standalone game
         run: |
-          mkdir -p _site/game
-          cp -R site/. _site/
-          if [ -f site/portfolio-originals-q32.zip ]; then unzip -o site/portfolio-originals-q32.zip -d _site/assets; fi
+          mkdir -p _site/game _site/assets
+          cp -R web/dist/. _site/
+          cp -R site/assets/. _site/assets/
+          cp site/design-system.css _site/design-system.css
           cp game/index.html game/game.js game/style.css game/site-nav.css game/brand.css game/theme.js game/favicon.svg game/cover.svg _site/game/
           touch _site/.nojekyll
 
@@ -49,7 +55,7 @@ jobs:
         with:
           enablement: true
 
-      - name: Upload combined site
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site

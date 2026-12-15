@@ -1,0 +1,59 @@
+name: Validate BONG-prod React site
+
+on:
+  push:
+    branches:
+      - feat/react-studio-site
+    paths:
+      - "web/**"
+      - "site/assets/**"
+      - "site/design-system.css"
+      - "game/**"
+      - ".github/workflows/pages.yml"
+      - ".github/workflows/web-build.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "site/assets/**"
+      - "site/design-system.css"
+      - "game/**"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --prefix web
+
+      - name: Build React site
+        run: npm run build --prefix web
+
+      - name: Assemble Pages output
+        run: |
+          mkdir -p _site/game _site/assets
+          cp -R web/dist/. _site/
+          cp -R site/assets/. _site/assets/
+          cp site/design-system.css _site/design-system.css
+          cp game/index.html game/game.js game/style.css game/site-nav.css game/brand.css game/theme.js game/favicon.svg game/cover.svg _site/game/
+          touch _site/.nojekyll
+
+      - name: Check website, game and shared assets
+        run: |
+          test -f _site/index.html
+          test -f _site/game/index.html
+          test -f _site/design-system.css
+          test -f _site/assets/brand/logo.webp
